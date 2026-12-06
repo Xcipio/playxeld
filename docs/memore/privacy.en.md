@@ -1,6 +1,7 @@
 # MemoRe Privacy Policy
 
-Effective date: October 18, 2026. Release scope: Japan, the United States, Canada, Hong Kong, Macao, Taiwan, the United Kingdom, Australia, New Zealand, Singapore and the Philippines.
+Original effective date: October 18, 2026  
+Last updated: December 6, 2026
 
 MemoRe is developed and operated by independent developer Playxeld. Privacy: [privacy@playxeld.com](mailto:privacy@playxeld.com). Support: [support@playxeld.com](mailto:support@playxeld.com).
 
@@ -89,9 +90,13 @@ Support and privacy correspondence and attachments are retained for 12 months af
 
 ## Service regions, minors and operator information
 
-MemoRe initially launches in Japan, the United States, Canada, Hong Kong, Macao, Taiwan, the United Kingdom, Australia, New Zealand, Singapore and the Philippines. It is a general-purpose private memory tool, not specifically directed to children, and does not impose a universal minimum age of 14. Mainland China and the EU are outside this initial release. The App Store age rating describes content suitability; it does not establish a user's ability to independently consent to every use of personal information.
+MemoRe is available on the App Store in mainland China and other selected markets. Download availability depends on the App Store country or region associated with your Apple Account.
+
+MemoRe is a private memory app for a general audience. Its core recording features work without age verification. The App Store’s 4+ rating refers to the age suitability of the app’s content.
 
 Minors should review this policy and the settings for iCloud, location, photos, contacts, music, external links and sharing with a parent or guardian. Apple Account and external-service age and family rules still apply. System permission prompts, store ratings and this policy do not replace parental consent required by law.
+
+For users in mainland China, processing personal information about children under 14 requires prior consent from a parent or other guardian and dedicated rules for handling that information under applicable law. Guardians can first contact [privacy@playxeld.com](mailto:privacy@playxeld.com) for guidance. Please leave children’s personal information out of your first message.
 
 Parents or guardians may contact privacy@playxeld.com to request access, correction, deletion or cessation of processing of children's personal information held by us, or instructions for managing device and private iCloud content. A parent or guardian should contact support on a child's behalf. Do not send children's identity documents, full memory backups, passwords or unnecessary sensitive information.
 

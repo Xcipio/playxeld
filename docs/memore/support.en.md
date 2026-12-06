@@ -1,6 +1,8 @@
 # MemoRe Support
 
-MemoRe is developed and operated by independent developer Playxeld. The first release is available in Japan, the United States, Canada, Hong Kong, Macao, Taiwan, the United Kingdom, Australia, New Zealand, Singapore and the Philippines.
+MemoRe is developed and operated by independent developer Playxeld.
+
+MemoRe is available on the App Store in mainland China and other selected markets. Download availability depends on the App Store country or region associated with your Apple Account.
 
 ## App support
 
