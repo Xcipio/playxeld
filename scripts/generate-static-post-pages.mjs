@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { memoReMetadata, memoReAlternates } from "./memore-metadata.mjs";
 import { writeJapanesePages } from "./generate-japanese-pages.mjs";
 
 const projectRoot = process.cwd();
@@ -294,50 +295,27 @@ async function writeWhatsNewPage(templateHtml) {
   );
 }
 
-async function writeMemoRePage(templateHtml) {
-  const entry = {
-    title: "MemoRe",
-    excerpt:
-      "MemoRe（物语）是一个采摘、连通、珍藏记忆的 iOS App，让照片、人物、地点、声音与情感重新相遇。",
-  };
-  const targetDir = path.join(distRoot, "memore");
+async function writeMemoRePages(templateHtml) {
+  const entries = Object.entries(memoReMetadata).filter(([language]) => language !== "ja");
+  await Promise.all(entries.map(async ([, metadata]) => {
+    const entry = { title: `${metadata.name}｜${metadata.tagline}`, excerpt: metadata.description };
+    const targetDir = path.join(distRoot, metadata.path);
 
-  await fs.mkdir(targetDir, { recursive: true });
-  await fs.writeFile(
-    path.join(targetDir, "index.html"),
-    injectMeta(templateHtml, entry, entry.excerpt, {
-      lang: "zh-CN",
-      locale: "zh_CN",
-      url: "https://playxeld.com/memore",
+    await fs.mkdir(targetDir, { recursive: true });
+    const html = injectMeta(templateHtml, entry, entry.excerpt, {
+      lang: metadata.language,
+      locale: metadata.storeLocale,
+      url: `https://playxeld.com${metadata.path}`,
       image: "https://playxeld.com/memore/app-icon.png",
       ogType: "website",
       twitterCard: "summary",
-    }),
-    "utf8",
-  );
-}
-
-async function writeEnglishMemoRePage(templateHtml) {
-  const entry = {
-    title: "MemoRe",
-    excerpt:
-      "MemoRe is an iOS app for gathering, connecting, and cherishing memories—bringing photos, people, places, sounds, and feelings together again.",
-  };
-  const targetDir = path.join(distRoot, "en", "memore");
-
-  await fs.mkdir(targetDir, { recursive: true });
-  await fs.writeFile(
-    path.join(targetDir, "index.html"),
-    injectMeta(templateHtml, entry, entry.excerpt, {
-      lang: "en",
-      locale: "en_US",
-      url: "https://playxeld.com/en/memore",
-      image: "https://playxeld.com/memore/app-icon.png",
-      ogType: "website",
-      twitterCard: "summary",
-    }),
-    "utf8",
-  );
+    });
+    await fs.writeFile(
+      path.join(targetDir, "index.html"),
+      html.replace("</head>", `${memoReAlternates}</head>`),
+      "utf8",
+    );
+  }));
 }
 
 async function writeMemoReStoryPages(templateHtml) {
@@ -436,8 +414,7 @@ async function main() {
   );
 
   await writeWhatsNewPage(templateHtml);
-  await writeMemoRePage(templateHtml);
-  await writeEnglishMemoRePage(templateHtml);
+  await writeMemoRePages(templateHtml);
   await writeMemoReStoryPages(templateHtml);
   await writeEnglishMemoReStoryPages(templateHtml);
   await writeJapanesePages(templateHtml, distRoot);

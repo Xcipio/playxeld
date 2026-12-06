@@ -1847,3 +1847,120 @@ body[data-theme="light"] .memore-story-quote p {
 
 .memore-help-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; margin-top: 24px; font-size: 14px; }
 .memore-help-links a { color: inherit; text-underline-offset: 4px; overflow-wrap: anywhere; }
+
+.memore-local-name {
+  margin: 12px 0 0;
+  color: inherit;
+  font-size: 16px;
+  letter-spacing: 0.15em;
+}
+
+.memore-hero-visual {
+  height: clamp(480px, 42vw, 610px);
+}
+
+.memore-hero-screen-one {
+  width: min(40%, 248px);
+}
+
+.memore-hero-screen-two,
+.memore-hero-screen-three {
+  width: min(36%, 214px);
+}
+
+.memore-home-visual {
+  min-height: 460px;
+}
+
+.memore-home-screen-primary {
+  width: min(43%, 202px);
+}
+
+.memore-home-screen-secondary {
+  right: 5%;
+  bottom: 1%;
+  width: min(40%, 188px);
+}
+
+.memore-home-status {
+  margin: 0;
+}
+
+.memore-release-features .section-title,
+.memore-launch-gallery .section-title {
+  max-width: none;
+  font-size: clamp(32px, 4vw, 56px);
+}
+
+.memore-release-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.memore-release-feature-grid article {
+  padding: 20px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.memore-release-feature-grid h3 {
+  margin: 0 0 10px;
+  font-size: clamp(18px, 2vw, 24px);
+}
+
+.memore-release-feature-grid p {
+  margin: 0;
+  color: inherit;
+  opacity: 0.82;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.memore-launch-gallery .memore-gallery-item figcaption {
+  display: block;
+}
+
+.memore-launch-gallery {
+  scroll-margin-top: 24px;
+}
+
+@media (max-width: 760px) {
+  .memore-home-visual,
+  .memore-hero-visual {
+    height: clamp(320px, 89vw, 440px);
+    min-height: 0;
+  }
+
+  .memore-home-screen-primary {
+    width: min(45%, 182px);
+  }
+
+  .memore-home-screen-secondary {
+    width: min(41%, 170px);
+  }
+
+  .memore-release-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .memore-hero-actions,
+  .memore-home-actions {
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .memore-release-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 14px;
+  }
+
+  .memore-page .memore-language-switcher {
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+}

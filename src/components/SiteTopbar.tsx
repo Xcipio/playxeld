@@ -1,4 +1,6 @@
 import { NavLink, useLocation } from "react-router-dom";
+import memoReMetadata from "../data/memoreLaunch.json";
+import type { MemoReLocale } from "../data/memoreLaunch";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { localizedPath, type SiteLocale } from "../lib/locale";
 import { useI18n } from "../hooks/useI18n";
@@ -10,9 +12,10 @@ type SiteTopbarProps = {
   locale: SiteLocale;
   theme: Theme;
   onThemeToggle: () => void;
+  memoReLocale?: MemoReLocale;
 };
 
-function SiteTopbar({ locale, theme, onThemeToggle }: SiteTopbarProps) {
+function SiteTopbar({ locale, theme, onThemeToggle, memoReLocale }: SiteTopbarProps) {
   const { pathname } = useLocation();
   const { locale: routeLocale } = useI18n();
   locale = routeLocale === "ja" ? "ja" : locale;
@@ -21,7 +24,7 @@ function SiteTopbar({ locale, theme, onThemeToggle }: SiteTopbarProps) {
   const homePath = isJapanese ? "/ja" : isEnglish ? "/en" : "/";
   const isHome = pathname === homePath;
   const postsHash = isEnglish ? "essays" : "posts";
-  const memorePath = localizedPath("/memore", locale);
+  const memorePath = memoReLocale ? memoReMetadata[memoReLocale].path : localizedPath("/memore", locale);
   const sectionHref = (section: string) =>
     isHome ? `#${section}` : `${homePath}#${section}`;
 
@@ -64,7 +67,7 @@ function SiteTopbar({ locale, theme, onThemeToggle }: SiteTopbarProps) {
         <a href={sectionHref("about")}>{isJapanese ? "サイト紹介" : "About"}</a>
         <a href={sectionHref("contact")}>{isJapanese ? "連絡先" : "Contact"}</a>
         <div className="site-topbar-preferences">
-          <LanguageSwitcher />
+          <LanguageSwitcher memoReLocale={memoReLocale} />
           <ThemeToggle
             theme={theme}
             onToggle={onThemeToggle}

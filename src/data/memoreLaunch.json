@@ -1,0 +1,42 @@
+{
+  "zh": {
+    "path": "/memore",
+    "language": "zh-CN",
+    "storeLocale": "zh_CN",
+    "languageLabel": "简体中文",
+    "name": "MemoRe · 物语",
+    "tagline": "让记忆，慢慢长成故事",
+    "description": "MemoRe（物语）是一款本地优先的 iPhone 应用。用照片、文字和声音记录生活，为记忆续写后来，也能通过 iCloud 把整段记忆分享给在意的人。",
+    "appStoreUrl": "https://apps.apple.com/cn/app/id6793937582"
+  },
+  "en": {
+    "path": "/en/memore",
+    "language": "en",
+    "storeLocale": "en_US",
+    "languageLabel": "English",
+    "name": "MemoRe: Living Memories",
+    "tagline": "A place for memories to grow",
+    "description": "MemoRe is a local-first iPhone app for saving memories with photos, words, and sounds, adding what happened later, and sharing whole memories with people you care about.",
+    "appStoreUrl": "https://apps.apple.com/us/app/id6793937582"
+  },
+  "ja": {
+    "path": "/ja/memore",
+    "language": "ja",
+    "storeLocale": "ja_JP",
+    "languageLabel": "日本語",
+    "name": "MemoRe・物語",
+    "tagline": "思い出は、少しずつ物語になる",
+    "description": "MemoRe・物語は、写真や言葉、音で思い出を残せる iPhone アプリです。その後の出来事を書き足したり、大切な人に思い出をまるごと届けたりできます。",
+    "appStoreUrl": "https://apps.apple.com/jp/app/id6793937582"
+  },
+  "zh-hant": {
+    "path": "/zh-hant/memore",
+    "language": "zh-Hant",
+    "storeLocale": "zh_TW",
+    "languageLabel": "繁體中文",
+    "name": "MemoRe",
+    "tagline": "讓回憶，慢慢長成故事",
+    "description": "MemoRe 是一款本機優先的 iPhone App。用照片、文字和聲音記下生活，為回憶續寫後來，也能透過 iCloud 把整段回憶分享給在意的人。",
+    "appStoreUrl": "https://apps.apple.com/tw/app/id6793937582"
+  }
+}

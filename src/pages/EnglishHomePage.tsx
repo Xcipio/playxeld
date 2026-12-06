@@ -282,7 +282,7 @@ function EnglishHomePage() {
         </section>
       )}
 
-      {locale === "ja" && <MemoReShowcase />}
+      <MemoReShowcase />
 
       <section id="essays" className="section posts-section">
         <div className="section-header">

@@ -3,16 +3,14 @@ import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import SiteTopbar from "../components/SiteTopbar";
 import { memore, memoreEnglish } from "../data/memore";
-import type { MemoReScreenshot } from "../data/memore";
 import { memoreStories } from "../data/memoreStories";
 import { memoreStoriesEnglish } from "../data/memoreStories.en";
 import { memoreJapanese, memoreStoriesJapanese } from "../data/memore.ja";
-import { useI18n } from "../hooks/useI18n";
+import {
+  memoReLaunchCopy, memoReLaunchScreenshots,
+  memoReMetadata, memoReSiteOrigin, memoReSocialImage, type MemoReLocale,
+} from "../data/memoreLaunch";
 import { useTheme } from "../hooks/useTheme";
-
-const socialImageUrl = "https://playxeld.com/memore/app-icon.png";
-
-type MemoReLocale = "zh" | "en" | "ja";
 
 type MemoRePageProps = {
   locale?: MemoReLocale;
@@ -20,110 +18,77 @@ type MemoRePageProps = {
 
 const pageCopy = {
   zh: {
-    metadataDescription:
-      "MemoRe（物语）是一个采摘、连通、珍藏记忆的 iOS App，让照片、人物、地点、声音与情感重新相遇。",
-    iconAlt: "MemoRe App 图标",
-    visualLabel: "MemoRe 界面预览",
-    readOrigin: "阅读它的故事",
-    viewFeatures: "看功能与故事",
-    verbsLabel: "MemoRe 的三个动作",
-    verbs: [
-      ["采摘", "从照片、声音、颜色或一个微小线索开始，留下此刻。"],
-      ["连通", "让物品、人物、地点与情感重新找到彼此。"],
-      ["珍藏", "把散落的经历慢慢写成只属于自己的物语。"],
-    ],
-    memoryTitle: "一段记忆，可以不只是一张照片",
-    playfulLead: "我还加了一些“不太实用”的东西：",
     storiesTitle: "功能从一段经历开始",
-    storyCount: (count: number) => `${count} 篇`,
-    storiesIntro:
-      "这里记录 MemoRe 的功能，也记录它们为什么会出现。每一个入口背后，都有一段想要留下来的感受。",
-    readAria: (title: string) => `阅读：${title}`,
+    storiesIntro: "这里记录 MemoRe 的功能，也记录它们为什么会出现。",
     readStory: "阅读故事",
-    galleryTitle: "把记忆放回可以触碰的地方",
-    screenshotCount: (count: number) => `${count} 张公开界面`,
-    openOriginal: (label: string) => `打开原图：${label}`,
     originTitle: "从一副花札开始的记忆",
     originNote: "MemoRe 的起点，是我和外婆的一段回忆。",
-    closingLead: "记忆从来不只是过去。",
-    closingTitle:
-      "它们默默影响着现在，也可以带着温暖和慰藉，陪我们走向下一步。",
-    closingMeta: "MemoRe · 物语",
+    support: "使用支持", privacy: "隐私政策",
   },
   en: {
-    metadataDescription:
-      "MemoRe is an iOS app for gathering, connecting, and cherishing memories—bringing photos, people, places, sounds, and feelings together again.",
-    iconAlt: "MemoRe app icon",
-    visualLabel: "Preview of the MemoRe interface",
-    readOrigin: "Read its story",
-    viewFeatures: "Explore features and stories",
-    verbsLabel: "The three actions at the heart of MemoRe",
-    verbs: [
-      ["Gather", "Begin with a photo, a sound, a color, or the smallest clue—and keep this moment."],
-      ["Connect", "Help objects, people, places, and feelings find one another again."],
-      ["Cherish", "Let scattered experiences slowly become a story that belongs only to you."],
-    ],
-    memoryTitle: "A memory can be more than a photo",
-    playfulLead: "I also added a few things that are not entirely practical:",
-    storiesTitle: "Every feature begins with an experience",
-    storyCount: (count: number) => `${count} stories`,
-    storiesIntro:
-      "This is where I write about MemoRe’s features and why they came to exist. Behind every doorway is a feeling I wanted to preserve.",
-    readAria: (title: string) => `Read: ${title}`,
+    storiesTitle: "The stories behind MemoRe",
+    storiesIntro: "I write about the experiences that found their way into the app.",
     readStory: "Read the story",
-    galleryTitle: "Put memories back within reach",
-    screenshotCount: (count: number) => `${count} interface views`,
-    openOriginal: (label: string) => `Open full-size image: ${label}`,
     originTitle: "A memory that began with hanafuda",
     originNote: "MemoRe began with a memory of my grandmother.",
-    closingLead: "Memories are never only about the past.",
-    closingTitle:
-      "They quietly shape the present, and their warmth and comfort can stay with us as we take our next step.",
-    closingMeta: "MemoRe · Memory Stories",
+    support: "Support", privacy: "Privacy policy",
   },
   ja: {
-    metadataDescription: "MemoRe は、記憶を集め、つなぎ、大切にする iOS アプリです。写真、人、場所、音、気持ちにもう一度出会うために。",
-    iconAlt: "MemoRe アプリアイコン", visualLabel: "MemoRe の画面プレビュー",
-    readOrigin: "生まれたきっかけを読む", viewFeatures: "機能とストーリーを見る", verbsLabel: "MemoRe の三つのアクション",
-    verbs: [["集める", "写真、音、色、小さな手がかりから、いまを残す。"], ["つなぐ", "物、人、場所、気持ちのつながりを見つける。"], ["大切にする", "散りばめられた経験を、自分だけの物語にする。"]],
-    memoryTitle: "記憶は、写真だけではありません", playfulLead: "こんな、少し遊び心のある機能も加えました。",
-    storiesTitle: "一つの経験から、機能が生まれる", storyCount: (count: number) => `${count} 件のストーリー`,
-    storiesIntro: "MemoRe の機能と、それが生まれた理由を綴っています。それぞれの入り口の向こうには、残したかった気持ちがあります。本文は英語の原文でお読みいただけます。",
-    readAria: (title: string) => `ストーリーを読む：${title}`, readStory: "ストーリーを読む",
-    galleryTitle: "記憶を、手の届くところへ", screenshotCount: (count: number) => `${count} 枚の画面`, openOriginal: (label: string) => `元の画像を開く：${label}`,
-    originTitle: "一組の花札から始まった記憶", originNote: "MemoRe の始まりは、祖母との思い出でした。",
-    closingLead: "記憶は、過去だけのものではありません。", closingTitle: "いまを静かにかたちづくり、ぬくもりや慰めとともに、次の一歩へつながっていきます。", closingMeta: "MemoRe · 記憶の物語",
+    storiesTitle: "一つの経験から、機能が生まれる",
+    storiesIntro: "MemoRe の機能が生まれたきっかけを綴っています。記事の本文は英語です。",
+    readStory: "ストーリーを読む",
+    originTitle: "一組の花札から始まった記憶",
+    originNote: "MemoRe の始まりは、祖母との思い出でした。",
+    support: "サポート", privacy: "プライバシーポリシー",
+  },
+  "zh-hant": {
+    storiesTitle: "功能從一段經歷開始",
+    storiesIntro: "這裡記下 MemoRe 的功能是怎麼誕生的。文章以簡體中文呈現。",
+    readStory: "閱讀故事",
+    originTitle: "從一副花札開始的回憶",
+    originNote: "MemoRe 的起點，是我和外婆的一段回憶。",
+    support: "使用支援（簡體中文）", privacy: "隱私權政策（簡體中文）",
   },
 } as const;
 
+const traditionalOriginStory = [
+  "做這個 App 的契機，是我想起了外婆。外婆很安靜，常常一個人待在家裡，少有交際，也沒什麼消遣。我每隔一兩年回國看她，她總會跟我聊起一些平時不會說的心裡話。",
+  "有一年，我從日本帶了花札和劍玉送給她。她玩得像個孩子一樣開心，我便教她玩花札。要記的圖案和規則不少，外婆當時已經八十歲了，還是很努力地學，因為她想和我一起玩。我很久沒見她那麼高興。外婆過世多年，每次看到花札，我還是會想起她。",
+  "一件物品會讓人想起某個人，許多件物品也能喚回許多人的身影。想起來的還有當時沒說出口的感受。這些經歷、人物與感受串在一起，成了自己的過去。它們安靜地影響現在，也讓我們帶著一些溫暖，繼續往前走。",
+  "MemoRe 是我對記錄回憶的一次嘗試。我用它記下有趣的片段、忘不了的體驗，以及值得留念的日常。有時候重新打開一段回憶，我又能感受那個時刻，想起曾經在生活裡留下足跡的人。",
+];
+
 function MemoRePage({ locale = "zh" }: MemoRePageProps) {
-  const { t } = useI18n();
   const { theme, toggleTheme } = useTheme();
-  const isEnglish = locale === "en";
+  const siteLocale = locale === "zh-hant" ? "zh" : locale;
   const copy = pageCopy[locale];
-  const content = locale === "ja" ? memoreJapanese : isEnglish ? memoreEnglish : memore;
-  const screenshots: readonly MemoReScreenshot[] = content.screenshots;
-  const heroScreenshots = [0, 3, 10].map(
-    (index) => screenshots[index],
-  );
-  const stories = locale === "ja" ? memoreStoriesJapanese : isEnglish ? memoreStoriesEnglish : memoreStories;
-  const storyPathPrefix = `${locale === "zh" ? "" : `/${locale}`}/memore/stories`;
-  const canonicalUrl = `https://playxeld.com${locale === "zh" ? "" : `/${locale}`}/memore`;
+  const launch = memoReLaunchCopy[locale];
+  const metadata = memoReMetadata[locale];
+  const screenshots = memoReLaunchScreenshots(locale);
+  const heroScreenshots = [screenshots[0], screenshots[1], screenshots[3]];
+  const stories = siteLocale === "ja" ? memoreStoriesJapanese : siteLocale === "en" ? memoreStoriesEnglish : memoreStories;
+  const originStory = locale === "zh-hant" ? traditionalOriginStory
+    : siteLocale === "ja" ? memoreJapanese.originStory
+    : siteLocale === "en" ? memoreEnglish.originStory
+    : memore.originStory;
+  const siteMemoRePath = memoReMetadata[siteLocale].path;
+  const canonicalUrl = `${memoReSiteOrigin}${metadata.path}`;
+  const pageTitle = `${metadata.name}｜${metadata.tagline}`;
 
   useEffect(() => {
     const previousTitle = document.title;
-    const previousLanguage = document.documentElement.lang;
     const metadataUpdates = [
-      ["meta[name='description']", "content", copy.metadataDescription],
+      ["meta[name='description']", "content", metadata.description],
       ["meta[property='og:type']", "content", "website"],
-      ["meta[property='og:title']", "content", `${content.title} | Playxeld`],
-      ["meta[property='og:description']", "content", copy.metadataDescription],
-      ["meta[property='og:image']", "content", socialImageUrl],
+      ["meta[property='og:locale']", "content", metadata.storeLocale],
+      ["meta[property='og:title']", "content", pageTitle],
+      ["meta[property='og:description']", "content", metadata.description],
+      ["meta[property='og:image']", "content", memoReSocialImage],
       ["meta[property='og:url']", "content", canonicalUrl],
       ["meta[name='twitter:card']", "content", "summary"],
-      ["meta[name='twitter:title']", "content", `${content.title} | Playxeld`],
-      ["meta[name='twitter:description']", "content", copy.metadataDescription],
-      ["meta[name='twitter:image']", "content", socialImageUrl],
+      ["meta[name='twitter:title']", "content", pageTitle],
+      ["meta[name='twitter:description']", "content", metadata.description],
+      ["meta[name='twitter:image']", "content", memoReSocialImage],
     ] as const;
     const previousMetadata = metadataUpdates.map(([selector, attribute]) => {
       const element = document.querySelector<HTMLMetaElement>(selector);
@@ -139,8 +104,7 @@ function MemoRePage({ locale = "zh" }: MemoRePageProps) {
     const previousCanonical = canonical?.href;
     const createdCanonical = !canonical;
 
-    document.title = `${content.title}｜${content.tagline}`;
-    document.documentElement.lang = locale === "zh" ? "zh-CN" : locale;
+    document.title = pageTitle;
     metadataUpdates.forEach(([selector, attribute, value]) => {
       document
         .querySelector<HTMLMetaElement>(selector)
@@ -156,7 +120,6 @@ function MemoRePage({ locale = "zh" }: MemoRePageProps) {
 
     return () => {
       document.title = previousTitle;
-      document.documentElement.lang = previousLanguage;
       previousMetadata.forEach(({ element, attribute, value }) => {
         if (!element) {
           return;
@@ -173,46 +136,46 @@ function MemoRePage({ locale = "zh" }: MemoRePageProps) {
         canonical.href = previousCanonical;
       }
     };
-  }, [canonicalUrl, content.tagline, content.title, copy.metadataDescription, locale]);
+  }, [canonicalUrl, metadata, pageTitle]);
 
   return (
-    <div className={`page memore-page${isEnglish ? " memore-page-english" : ""}`}>
+    <div className={`page memore-page${locale === "en" ? " memore-page-english" : ""}`}>
       <header className="hero memore-site-hero">
-        <SiteTopbar locale={locale} theme={theme} onThemeToggle={toggleTheme} />
+        <SiteTopbar locale={siteLocale} theme={theme} onThemeToggle={toggleTheme} memoReLocale={locale} />
       </header>
 
       <main>
         <section className="section memore-hero-section">
           <div className="memore-hero-copy">
-            <p className="section-label">{t("A memory app by Playxeld")}</p>
+            <p className="section-label">{launch.storefront}</p>
             <div className="memore-hero-identity">
               <img
                 className="memore-hero-icon"
-                src={content.iconSrc}
-                alt={copy.iconAlt}
+                src={memore.iconSrc}
+                alt=""
                 width="1024"
                 height="1024"
               />
               <div>
-                <h1>{content.title}</h1>
+                <h1>MemoRe</h1>
+                {(locale === "zh" || locale === "ja") && <p className="memore-local-name">{locale === "ja" ? "物語" : "物语"}</p>}
               </div>
             </div>
 
-            <p className="memore-hero-tagline">{content.tagline}</p>
-            <blockquote>{content.question}</blockquote>
-            <p className="memore-hero-introduction">{content.introduction}</p>
+            <p className="memore-hero-tagline">{metadata.tagline}</p>
+            <p className="memore-hero-introduction">{launch.introduction}</p>
 
             <div className="memore-hero-actions">
-              <a className="memore-primary-link" href="#story">
-                {copy.readOrigin} <span aria-hidden="true">↓</span>
+              <a className="memore-primary-link" href={metadata.appStoreUrl}>
+                {launch.download} <span aria-hidden="true">↗</span>
               </a>
-              <a className="memore-secondary-link" href="#stories">
-                {copy.viewFeatures}
+              <a className="memore-secondary-link" href="#inside-memore">
+                {launch.preview}
               </a>
             </div>
           </div>
 
-          <div className="memore-hero-visual" aria-label={copy.visualLabel}>
+          <div className="memore-hero-visual" aria-hidden="true">
             {heroScreenshots.map((screenshot, index) => (
               <figure
                 key={screenshot.src}
@@ -221,9 +184,9 @@ function MemoRePage({ locale = "zh" }: MemoRePageProps) {
               >
                 <img
                   src={screenshot.src}
-                  alt={screenshot.alt}
-                  width={screenshot.width ?? 1172}
-                  height={screenshot.height ?? 1564}
+                  alt=""
+                  width={screenshot.width}
+                  height={screenshot.height}
                   loading={index === 0 ? "eager" : "lazy"}
                 />
               </figure>
@@ -231,43 +194,58 @@ function MemoRePage({ locale = "zh" }: MemoRePageProps) {
           </div>
         </section>
 
-        <section className="section memore-verbs" aria-label={copy.verbsLabel}>
-          {copy.verbs.map(([title, description], index) => (
-            <article key={title}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h2>{title}</h2>
-              <p>{description}</p>
-            </article>
-          ))}
+        <section className="section memore-release-features" aria-labelledby="memore-features-title">
+          <h2 id="memore-features-title" className="section-title">{launch.highlightsTitle}</h2>
+          <div className="memore-release-feature-grid">
+            {launch.features.map(([title, description]) => (
+              <article key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
         </section>
 
-        <section className="section memore-possibilities-section">
-          <div className="memore-possibilities-copy">
-            <p className="section-label">{t("A memory can be")}</p>
-            <h2 className="section-title">{copy.memoryTitle}</h2>
-            <p>{content.memoryIngredients}</p>
+        <section id="inside-memore" className="section memore-gallery-section memore-launch-gallery">
+          <div className="section-header">
+            <div>
+              <h2 className="section-title">{launch.screenshotsTitle}</h2>
+            </div>
           </div>
 
-          <div className="memore-possibilities-list">
-            <p>{copy.playfulLead}</p>
-            <ol>
-              {content.playfulFeatures.map((feature, index) => (
-                <li key={feature}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <p>{feature}</p>
-                </li>
-              ))}
-            </ol>
+          <div className="memore-gallery-grid">
+            {screenshots.map((screenshot) => (
+              <figure
+                key={screenshot.src}
+                className="memore-gallery-item"
+              >
+                <a
+                  href={screenshot.src}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={launch.openScreenshot(screenshot.label)}
+                >
+                  <img
+                    src={screenshot.src}
+                    alt={screenshot.label}
+                    width={screenshot.width}
+                    height={screenshot.height}
+                    loading="lazy"
+                  />
+                </a>
+                <figcaption>
+                  {screenshot.label}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
 
         <section id="stories" className="section memore-stories-section">
           <div className="section-header">
             <div>
-              <p className="section-label">{t("Features & stories")}</p>
               <h2 className="section-title">{copy.storiesTitle}</h2>
             </div>
-            <p className="section-meta">{copy.storyCount(stories.length)}</p>
           </div>
 
           <p className="memore-stories-intro">
@@ -283,8 +261,8 @@ function MemoRePage({ locale = "zh" }: MemoRePageProps) {
                 >
                   <Link
                     className="memore-story-card-image"
-                    to={`${storyPathPrefix}/${story.slug}`}
-                    aria-label={copy.readAria(story.title)}
+                    to={`${siteMemoRePath}/stories/${story.slug}`}
+                    aria-label={`${copy.readStory} · ${story.title}`}
                   >
                     <img
                       src={story.cover.src}
@@ -298,14 +276,14 @@ function MemoRePage({ locale = "zh" }: MemoRePageProps) {
                       {story.kind} · {story.feature}
                     </p>
                     <h3>
-                      <Link to={`${storyPathPrefix}/${story.slug}`}>
+                      <Link to={`${siteMemoRePath}/stories/${story.slug}`}>
                         {story.title}
                       </Link>
                     </h3>
                     <p>{story.summary}</p>
                     <Link
                       className="memore-story-card-link"
-                      to={`${storyPathPrefix}/${story.slug}`}
+                      to={`${siteMemoRePath}/stories/${story.slug}`}
                     >
                       {copy.readStory} <span aria-hidden="true">→</span>
                     </Link>
@@ -315,53 +293,14 @@ function MemoRePage({ locale = "zh" }: MemoRePageProps) {
           </div>
         </section>
 
-        <section id="inside-memore" className="section memore-gallery-section">
-          <div className="section-header">
-            <div>
-              <p className="section-label">{t("Inside MemoRe")}</p>
-              <h2 className="section-title">{copy.galleryTitle}</h2>
-            </div>
-            <p className="section-meta">{copy.screenshotCount(screenshots.length)}</p>
-          </div>
-
-          <div className="memore-gallery-grid">
-            {screenshots.map((screenshot, index) => (
-              <figure
-                key={screenshot.src}
-                className={`memore-gallery-item memore-gallery-item-${index + 1}`}
-              >
-                <a
-                  href={screenshot.src}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={copy.openOriginal(screenshot.label)}
-                >
-                  <img
-                    src={screenshot.src}
-                    alt={screenshot.alt}
-                    width={screenshot.width ?? 1172}
-                    height={screenshot.height ?? 1564}
-                    loading="lazy"
-                  />
-                </a>
-                <figcaption>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  {screenshot.label}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-
         <section id="story" className="section memore-story-section">
           <aside className="memore-story-heading">
-            <p className="section-label">{t("Why MemoRe")}</p>
             <h2 className="section-title">{copy.originTitle}</h2>
             <p className="memore-story-note">{copy.originNote}</p>
           </aside>
 
           <article className="memore-story-body">
-            {content.originStory.map((paragraph, index) => (
+            {originStory.map((paragraph, index) => (
               <p key={`memore-story-${index}`}>{paragraph}</p>
             ))}
           </article>
@@ -369,18 +308,18 @@ function MemoRePage({ locale = "zh" }: MemoRePageProps) {
 
         <section className="section memore-closing-section">
           <img
-            src={content.iconSrc}
+            src={memore.iconSrc}
             alt=""
             width="1024"
             height="1024"
             aria-hidden="true"
           />
-          <p>{copy.closingLead}</p>
-          <h2>{copy.closingTitle}</h2>
-          <span>{copy.closingMeta}</span>
-          <nav className="memore-help-links" aria-label={t(isEnglish ? "Support and privacy" : "支持与隐私")}>
-            <a href={`${locale === "zh" ? "" : `/${locale}`}/memore/support/`}>{t(isEnglish ? "Support" : "使用支持")}</a>
-            <a href={`${locale === "zh" ? "" : `/${locale}`}/memore/privacy/`}>{locale === "ja" ? "プライバシーポリシー" : isEnglish ? "Privacy policy" : "隐私政策"}</a>
+          <a className="memore-primary-link" href={metadata.appStoreUrl}>
+            {launch.download} <span aria-hidden="true">↗</span>
+          </a>
+          <nav className="memore-help-links" aria-label={`${copy.support} · ${copy.privacy}`}>
+            <a href={`${siteMemoRePath}/support/`}>{copy.support}</a>
+            <a href={`${siteMemoRePath}/privacy/`}>{copy.privacy}</a>
             <a href="mailto:support@playxeld.com">support@playxeld.com</a>
           </nav>
         </section>

@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { useI18n } from "../hooks/useI18n";
 import type { SiteLocale } from "../lib/locale";
-import { memoreJapanese } from "../data/memore.ja";
 import SiteTopbar from "../components/SiteTopbar";
 import {
   whatsNewProjects,
@@ -69,12 +68,9 @@ function ProjectShowcase({
   project: WhatsNewProject;
   locale: SiteLocale;
 }) {
-  const { t } = useI18n();
-  const contentLocale = locale === "en" ? "en" : "zh";
+  const content = project.localizations[locale];
   const copy = pageCopy[locale];
-  const screenshots = locale === "ja" && project.id === "memore"
-    ? [0, 3, 10, 17].map((index) => ({ src: memoreJapanese.screenshots[index].src, alt: memoreJapanese.screenshots[index].alt }))
-    : project.screenshots.map((image) => ({ src: image.src, alt: image.alt[contentLocale] }));
+  const screenshots = content.screenshots;
 
   return (
     <article className="whats-new-project-card">
@@ -98,10 +94,10 @@ function ProjectShowcase({
         </div>
 
         <p className="whats-new-project-tagline">
-          {t(project.tagline[contentLocale])}
+          {content.tagline}
         </p>
         <p className="whats-new-project-summary">
-          {t(project.summary[contentLocale])}
+          {content.summary}
         </p>
 
         <ul
@@ -118,30 +114,30 @@ function ProjectShowcase({
           </li>
         </ul>
 
-        {project.highlights && project.highlights.length > 0 && (
+        {content.highlights && content.highlights.length > 0 && (
           <div className="whats-new-highlights">
             <h3>{copy.highlights}</h3>
             <ul>
-              {project.highlights.map((highlight, index) => (
+              {content.highlights.map((highlight, index) => (
                 <li key={`${project.id}-highlight-${index}`}>
                   <span aria-hidden="true">0{index + 1}</span>
-                  <p>{t(highlight[contentLocale])}</p>
+                  <p>{highlight}</p>
                 </li>
               ))}
             </ul>
           </div>
         )}
 
-        {project.links && project.links.length > 0 && (
+        {content.links && content.links.length > 0 && (
           <div className="whats-new-project-links">
-            {project.links.map((link) => (
+            {content.links.map((link) => (
               <a
                 key={link.url}
                 href={link.url}
                 target="_blank"
                 rel="noreferrer"
               >
-                {t(link.label[contentLocale])} ↗
+                {link.label} ↗
               </a>
             ))}
           </div>
@@ -161,13 +157,13 @@ function ProjectShowcase({
               href={screenshot.src}
               target="_blank"
               rel="noreferrer"
-              aria-label={`${copy.openScreenshot}: ${screenshot.alt}`}
+              aria-label={`${copy.openScreenshot}: ${screenshot.label}`}
             >
               <img
                 src={screenshot.src}
-                alt={screenshot.alt}
-                width={locale === "ja" ? 1206 : 900}
-                height={locale === "ja" ? undefined : 1947}
+                alt={screenshot.label}
+                width={screenshot.width}
+                height={screenshot.height}
                 loading={index === 0 ? "eager" : "lazy"}
               />
             </a>

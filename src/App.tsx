@@ -6,6 +6,7 @@ import TagPage from "./pages/TagPage";
 import ArtworkTagPage from "./pages/ArtworkTagPage";
 import GamesPage from "./pages/GamesPage";
 import FriendsPage from "./pages/FriendsPage";
+import memoReMetadata from "./data/memoreLaunch.json";
 import { useI18n } from "./hooks/useI18n";
 
 const PostPage = lazy(() => import("./pages/PostPage"));
@@ -21,7 +22,9 @@ function App() {
   const { locale } = useI18n();
   const { pathname } = useLocation();
   useEffect(() => {
-    document.documentElement.lang = locale === "zh" ? "zh-CN" : locale;
+    document.documentElement.lang = pathname.replace(/\/$/, "") === memoReMetadata["zh-hant"].path
+      ? memoReMetadata["zh-hant"].language
+      : locale === "zh" ? "zh-CN" : locale;
     if (locale === "ja" && !pathname.startsWith("/ja/memore") && pathname !== "/ja" && pathname !== "/ja/whats-new") {
       const title = pathname.startsWith("/ja/art") ? "作品ギャラリー" : pathname.startsWith("/ja/games") ? "ゲームライブラリー" : pathname.startsWith("/ja/friends") ? "みんなの文章" : pathname.startsWith("/ja/post/") ? "記事" : "タグ別の記事";
       document.title = `${title} | Playxeld`;
@@ -51,6 +54,7 @@ function App() {
         <Route path="/whats-new" element={<WhatsNewPage />} />
         <Route path="/memore" element={<MemoRePage />} />
         <Route path="/en/memore" element={<MemoRePage locale="en" />} />
+        <Route path={memoReMetadata["zh-hant"].path} element={<MemoRePage locale="zh-hant" />} />
         <Route path="/memore/stories/:slug" element={<MemoReStoryPage />} />
         <Route
           path="/en/memore/stories/:slug"
