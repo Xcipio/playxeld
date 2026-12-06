@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import SiteTopbar from "../components/SiteTopbar";
-import { memore, memoreEnglish } from "../data/memore";
+import { memore, memoreEnglish, type MemoReScreenshot } from "../data/memore";
 import { memoreStories } from "../data/memoreStories";
 import { memoreStoriesEnglish } from "../data/memoreStories.en";
 import { memoreJapanese, memoreStoriesJapanese } from "../data/memore.ja";
@@ -23,6 +23,7 @@ const pageCopy = {
     readStory: "阅读故事",
     originTitle: "从一副花札开始的记忆",
     originNote: "MemoRe 的起点，是我和外婆的一段回忆。",
+    moreScreenshots: "更多功能截图（英文界面）",
     support: "使用支持", privacy: "隐私政策",
   },
   en: {
@@ -31,6 +32,7 @@ const pageCopy = {
     readStory: "Read the story",
     originTitle: "A memory that began with hanafuda",
     originNote: "MemoRe began with a memory of my grandmother.",
+    moreScreenshots: "More screenshots",
     support: "Support", privacy: "Privacy policy",
   },
   ja: {
@@ -39,6 +41,7 @@ const pageCopy = {
     readStory: "ストーリーを読む",
     originTitle: "一組の花札から始まった記憶",
     originNote: "MemoRe の始まりは、祖母との思い出でした。",
+    moreScreenshots: "その他の機能画面（英語版）",
     support: "サポート", privacy: "プライバシーポリシー",
   },
   "zh-hant": {
@@ -47,6 +50,7 @@ const pageCopy = {
     readStory: "閱讀故事",
     originTitle: "從一副花札開始的回憶",
     originNote: "MemoRe 的起點，是我和外婆的一段回憶。",
+    moreScreenshots: "更多功能截圖（英文介面）",
     support: "使用支援（簡體中文）", privacy: "隱私權政策（簡體中文）",
   },
 } as const;
@@ -58,14 +62,69 @@ const traditionalOriginStory = [
   "MemoRe 是我對記錄回憶的一次嘗試。我用它記下有趣的片段、忘不了的體驗，以及值得留念的日常。有時候重新打開一段回憶，我又能感受那個時刻，想起曾經在生活裡留下足跡的人。",
 ];
 
+const traditionalScreenshotLabels = [
+  "重新遇見一段回憶", "沿著線索找回一段回憶", "在圓形照片中瀏覽回憶", "在照片之間尋找線索",
+  "按類型整理回憶", "從主題找到回憶的連結", "沿著時間重溫回憶", "從顏色找回一段回憶",
+  "為回憶取個名字", "用適合當下的方式記錄", "讓回憶寫成自己的物語", "沿著時間閱讀自己的物語",
+  "再次走進當時的片刻", "留住照片背後的故事", "留下細節，續寫後來的故事", "在不同空間重新遇見回憶",
+  "收藏那些留在心裡的作品", "探索回憶裡的顏色", "從名稱和細節認識一種顏色", "用聲音留下一段氛圍",
+];
+
+const traditionalScreenshots = memore.screenshots.map((screenshot, index) => ({
+  ...screenshot,
+  label: traditionalScreenshotLabels[index],
+  alt: `MemoRe 畫面，${traditionalScreenshotLabels[index]}（英文介面）`,
+}));
+
+const featureScreenshots = {
+  zh: memore.screenshots,
+  en: memoreEnglish.screenshots,
+  ja: memoreJapanese.screenshots,
+  "zh-hant": traditionalScreenshots,
+} satisfies Record<MemoReLocale, readonly MemoReScreenshot[]>;
+
+function ScreenshotGallery({
+  id,
+  title,
+  screenshots,
+  openScreenshot,
+}: {
+  id: string;
+  title: string;
+  screenshots: readonly MemoReScreenshot[];
+  openScreenshot: (label: string) => string;
+}) {
+  return (
+    <section id={id} className="section memore-gallery-section memore-launch-gallery" aria-labelledby={`${id}-title`}>
+      <div className="section-header">
+        <h2 id={`${id}-title`} className="section-title">{title}</h2>
+      </div>
+
+      <div className="memore-gallery-grid">
+        {screenshots.map(({ src, label, alt, width, height }) => (
+          <figure key={src} className="memore-gallery-item">
+            <a href={src} target="_blank" rel="noreferrer" aria-label={openScreenshot(label)}>
+              <img src={src} alt={alt} width={width} height={height} loading="lazy" />
+            </a>
+            <figcaption>{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function MemoRePage({ locale = "zh" }: MemoRePageProps) {
   const { theme, toggleTheme } = useTheme();
   const siteLocale = locale === "zh-hant" ? "zh" : locale;
   const copy = pageCopy[locale];
   const launch = memoReLaunchCopy[locale];
   const metadata = memoReMetadata[locale];
-  const screenshots = memoReLaunchScreenshots(locale);
-  const heroScreenshots = [screenshots[0], screenshots[1], screenshots[3]];
+  const launchScreenshots = memoReLaunchScreenshots(locale).map((screenshot) => ({
+    ...screenshot,
+    alt: screenshot.label,
+  }));
+  const heroScreenshots = [launchScreenshots[0], launchScreenshots[1], launchScreenshots[3]];
   const stories = siteLocale === "ja" ? memoreStoriesJapanese : siteLocale === "en" ? memoreStoriesEnglish : memoreStories;
   const originStory = locale === "zh-hant" ? traditionalOriginStory
     : siteLocale === "ja" ? memoreJapanese.originStory
@@ -206,40 +265,19 @@ function MemoRePage({ locale = "zh" }: MemoRePageProps) {
           </div>
         </section>
 
-        <section id="inside-memore" className="section memore-gallery-section memore-launch-gallery">
-          <div className="section-header">
-            <div>
-              <h2 className="section-title">{launch.screenshotsTitle}</h2>
-            </div>
-          </div>
+        <ScreenshotGallery
+          id="inside-memore"
+          title={launch.screenshotsTitle}
+          screenshots={launchScreenshots}
+          openScreenshot={launch.openScreenshot}
+        />
 
-          <div className="memore-gallery-grid">
-            {screenshots.map((screenshot) => (
-              <figure
-                key={screenshot.src}
-                className="memore-gallery-item"
-              >
-                <a
-                  href={screenshot.src}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={launch.openScreenshot(screenshot.label)}
-                >
-                  <img
-                    src={screenshot.src}
-                    alt={screenshot.label}
-                    width={screenshot.width}
-                    height={screenshot.height}
-                    loading="lazy"
-                  />
-                </a>
-                <figcaption>
-                  {screenshot.label}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
+        <ScreenshotGallery
+          id="feature-screenshots"
+          title={copy.moreScreenshots}
+          screenshots={featureScreenshots[locale]}
+          openScreenshot={launch.openScreenshot}
+        />
 
         <section id="stories" className="section memore-stories-section">
           <div className="section-header">
