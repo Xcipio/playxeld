@@ -1848,6 +1848,15 @@ body[data-theme="light"] .memore-story-quote p {
 .memore-help-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; margin-top: 24px; font-size: 14px; }
 .memore-help-links a { color: inherit; text-underline-offset: 4px; overflow-wrap: anywhere; }
 
+.site-topbar-preferences .memore-language-switcher {
+  width: fit-content;
+  grid-template-columns: repeat(4, max-content);
+}
+
+.memore-hero-identity h1 {
+  font-size: clamp(58px, 6.1vw, 104px);
+}
+
 .memore-local-name {
   margin: 12px 0 0;
   color: inherit;
@@ -1925,6 +1934,13 @@ body[data-theme="light"] .memore-story-quote p {
   scroll-margin-top: 24px;
 }
 
+@media (max-width: 900px) {
+  .site-topbar-preferences .memore-language-switcher {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
 @media (max-width: 760px) {
   .memore-home-visual,
   .memore-hero-visual {
@@ -1958,9 +1974,7 @@ body[data-theme="light"] .memore-story-quote p {
     margin-top: 14px;
   }
 
-  .memore-page .memore-language-switcher {
-    width: fit-content;
-    max-width: 100%;
-    flex-wrap: wrap;
+  .memore-hero-identity h1 {
+    font-size: clamp(46px, 13vw, 66px);
   }
 }
