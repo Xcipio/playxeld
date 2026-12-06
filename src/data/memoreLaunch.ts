@@ -6,8 +6,6 @@ export const memoReSocialImage = `${memoReSiteOrigin}${memore.iconSrc}`;
 export const memoReMetadata = metadata;
 export type MemoReLocale = keyof typeof memoReMetadata;
 
-const screenshotNames = ["recall", "memories", "later", "storybook", "immersive", "record"] as const;
-
 type LaunchCopy = {
   storefront: string;
   download: string;
@@ -18,7 +16,7 @@ type LaunchCopy = {
   features: readonly (readonly [string, string])[];
   screenshotsTitle: string;
   openScreenshot: (label: string) => string;
-  screenshotLabels: readonly string[];
+  screenshots: readonly (readonly [file: string, label: string])[];
 };
 
 export const memoReLaunchCopy: Record<MemoReLocale, LaunchCopy> = {
@@ -38,7 +36,18 @@ export const memoReLaunchCopy: Record<MemoReLocale, LaunchCopy> = {
     ],
     screenshotsTitle: "看看 MemoRe 里的记忆",
     openScreenshot: (label) => `查看大图：${label}`,
-    screenshotLabels: ["回忆主页", "记忆集合", "后来", "物语本", "沉浸回看", "记录记忆", "分享记忆"],
+    screenshots: [
+      ["recall", "回忆主页"],
+      ["memories", "记忆集合"],
+      ["later", "后来"],
+      ["storybook", "物语本"],
+      ["immersive", "沉浸回看"],
+      ["share", "分享记忆"],
+      ["orbit", "回忆轨道"],
+      ["record", "记录记忆"],
+      ["color-gallery", "颜色画廊"],
+      ["memory-space", "记忆空间"],
+    ],
   },
   en: {
     storefront: "Available on the App Store",
@@ -56,7 +65,21 @@ export const memoReLaunchCopy: Record<MemoReLocale, LaunchCopy> = {
     ],
     screenshotsTitle: "Inside MemoRe",
     openScreenshot: (label) => `View larger image: ${label}`,
-    screenshotLabels: ["Recall home", "Memory collection", "Later", "Storybook", "Immersive view", "Record a memory"],
+    screenshots: [
+      ["recall", "Recall home"],
+      ["memories", "Memory collection"],
+      ["later", "Later"],
+      ["storybook", "Storybook"],
+      ["immersive", "Immersive view"],
+      ["share-card", "Share a memory (promotional preview)"],
+      ["orbit", "Memory orbit"],
+      ["taste", "Taste cues"],
+      ["color-gallery", "Color Gallery"],
+      ["record", "Record a memory"],
+      ["storybook-timeline", "Storybook timeline"],
+      ["memory-space", "Memory Space"],
+      ["memories-light", "Memory collection in light mode"],
+    ],
   },
   ja: {
     storefront: "App Store で配信中",
@@ -74,7 +97,20 @@ export const memoReLaunchCopy: Record<MemoReLocale, LaunchCopy> = {
     ],
     screenshotsTitle: "MemoRe の画面",
     openScreenshot: (label) => `拡大画像を開く：${label}`,
-    screenshotLabels: ["振り返りのホーム", "思い出のコレクション", "思い出の続き", "ストーリーブック", "没入表示", "思い出を記録"],
+    screenshots: [
+      ["recall", "振り返りのホーム"],
+      ["memories", "思い出のコレクション"],
+      ["later", "思い出の続き"],
+      ["storybook", "ストーリーブック"],
+      ["immersive", "没入表示"],
+      ["share-card", "記憶の共有（プレビュー）"],
+      ["orbit", "思い出の軌道"],
+      ["taste", "味覚の手がかり"],
+      ["record", "思い出を記録"],
+      ["storybook-timeline", "ストーリーブックの年表"],
+      ["memory-space", "思い出のスペース"],
+      ["color-gallery", "カラーギャラリー"],
+    ],
   },
   "zh-hant": {
     storefront: "已在 App Store 上架",
@@ -92,16 +128,25 @@ export const memoReLaunchCopy: Record<MemoReLocale, LaunchCopy> = {
     ],
     screenshotsTitle: "看看 MemoRe 裡的回憶",
     openScreenshot: (label) => `查看大圖：${label}`,
-    screenshotLabels: ["回憶首頁", "回憶集合", "後來", "物語本", "沉浸回顧", "記錄回憶"],
+    screenshots: [
+      ["recall", "回憶首頁"],
+      ["memories", "回憶集合"],
+      ["later", "後來"],
+      ["storybook", "物語本"],
+      ["immersive", "沉浸回顧"],
+      ["orbit", "回憶軌道"],
+      ["taste", "味覺線索"],
+      ["record", "記錄回憶"],
+      ["storybook-timeline", "物語本時間軸"],
+      ["memory-space", "回憶空間"],
+    ],
   },
 };
 
 export function memoReLaunchScreenshots(locale: MemoReLocale) {
-  const names = locale === "zh" ? [...screenshotNames, "share"] : screenshotNames;
-  return names.map((name, index) => ({
-    src: `/memore/launch/${locale}/${name}.webp`,
-    label: memoReLaunchCopy[locale].screenshotLabels[index],
-    width: 660,
-    height: 1435,
+  return memoReLaunchCopy[locale].screenshots.map(([file, label]) => ({
+    src: `/memore/launch/${locale}/${file}.webp`,
+    label,
+    ...(file === "share-card" ? { width: 416, height: 688 } : { width: 660, height: 1435 }),
   }));
 }
