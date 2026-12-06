@@ -55,6 +55,13 @@ const pageCopy = {
   },
 } as const;
 
+const excludedLaunchGalleryFiles: Record<MemoReLocale, readonly string[]> = {
+  zh: ["memories", "storybook"],
+  en: ["memories", "taste", "color-gallery", "memory-space", "memories-light"],
+  ja: [],
+  "zh-hant": ["memories", "storybook"],
+};
+
 const traditionalOriginStory = [
   "做這個 App 的契機，是我想起了外婆。外婆很安靜，常常一個人待在家裡，少有交際，也沒什麼消遣。我每隔一兩年回國看她，她總會跟我聊起一些平時不會說的心裡話。",
   "有一年，我從日本帶了花札和劍玉送給她。她玩得像個孩子一樣開心，我便教她玩花札。要記的圖案和規則不少，外婆當時已經八十歲了，還是很努力地學，因為她想和我一起玩。我很久沒見她那麼高興。外婆過世多年，每次看到花札，我還是會想起她。",
@@ -125,6 +132,9 @@ function MemoRePage({ locale = "zh" }: MemoRePageProps) {
     alt: screenshot.label,
   }));
   const heroScreenshots = [launchScreenshots[0], launchScreenshots[1], launchScreenshots[3]];
+  const galleryScreenshots = launchScreenshots.filter(
+    ({ src }) => !excludedLaunchGalleryFiles[locale].some((file) => src.endsWith(`/${file}.webp`)),
+  );
   const stories = siteLocale === "ja" ? memoreStoriesJapanese : siteLocale === "en" ? memoreStoriesEnglish : memoreStories;
   const originStory = locale === "zh-hant" ? traditionalOriginStory
     : siteLocale === "ja" ? memoreJapanese.originStory
@@ -268,7 +278,7 @@ function MemoRePage({ locale = "zh" }: MemoRePageProps) {
         <ScreenshotGallery
           id="inside-memore"
           title={launch.screenshotsTitle}
-          screenshots={launchScreenshots}
+          screenshots={galleryScreenshots}
           openScreenshot={launch.openScreenshot}
         />
 
