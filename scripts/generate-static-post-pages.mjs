@@ -273,6 +273,27 @@ async function writeFriendArticlePage(templateHtml, article, fallbackDescription
   );
 }
 
+async function writeEnglishHomePage(templateHtml) {
+  const entry = {
+    title: "All we need is PLAY!",
+    excerpt: "Playxeld is a personal site about games, stories, language, and creative projects, including the MemoRe app for iPhone.",
+  };
+  const targetDir = path.join(distRoot, "en");
+
+  await fs.mkdir(targetDir, { recursive: true });
+  await fs.writeFile(
+    path.join(targetDir, "index.html"),
+    injectMeta(templateHtml, entry, entry.excerpt, {
+      lang: "en",
+      locale: "en_US",
+      url: "https://playxeld.com/en",
+      ogType: "website",
+      twitterCard: "summary",
+    }),
+    "utf8",
+  );
+}
+
 async function writeWhatsNewPage(templateHtml) {
   const entry = {
     title: "What's New",
@@ -413,6 +434,7 @@ async function main() {
     ),
   );
 
+  await writeEnglishHomePage(templateHtml);
   await writeWhatsNewPage(templateHtml);
   await writeMemoRePages(templateHtml);
   await writeMemoReStoryPages(templateHtml);
